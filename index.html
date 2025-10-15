@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NOVA ERA — CityRP (Grafite Heavy) — Letras Grafite</title>
+  <meta name="description" content="NOVA ERA — Servidor GTA RP | Whitelist & VIP — Estética grafite pesada com letras estilo rua." />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- fontes -->
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Chela+One&family=Righteous&family=Bangers&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Paleta azul (baseada no logo) ===== */
+    :root{
+      --bg: #040507;
+      --accent: #0b78d6;
+      --accent2: #2ec7ff;
+      --accent-weak: rgba(11,120,214,0.06);
+      --sprayOpacity: 0.14;
+      --dripColor: var(--accent2);
+      --shadow-dark: rgba(0,0,0,0.65);
+      --anim-dur: 700ms;
+      --anim-ease: cubic-bezier(.2,.95,.22,.99);
+      --header-height: 64px;
+    }
+
+    /* fallback moderno: rolagem suave (alguns navegadores) */
+    html { scroll-behavior: smooth; }
+
+    /* reset / base */
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#020103,var(--bg));color:#eef6ff;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+    a{color:inherit;text-decoration:none}
+
+    /* hero right image / zoom */
+    .hero-right-image{
+      position:absolute; top:0; right:0; width:40%; height:100%; overflow:hidden; z-index:10;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .zoom-image{
+      width:100%; height:100%; object-fit:cover; transform:scale(1); transition:transform 1s ease-in-out; will-change:transform;
+    }
+    .hero-right-image:hover .zoom-image{ transform:scale(1.08); }
+    @keyframes zoomAnimation{ 0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)} }
+    .hero-right-image .zoom-image{ animation:zoomAnimation 5s infinite ease-in-out; }
+
+    /* grafite typography */
+    .graf-title, .graf-tag, .graf-section{
+      position:relative; display:inline-block; line-height:1; -webkit-font-smoothing:antialiased; white-space:nowrap;
+    }
+    .graf-title{
+      font-family:"Bangers","Permanent Marker","Chela One",cursive;
+      font-size:3.8rem; letter-spacing:-0.02em; color:#fff; z-index:2; padding:0 .3rem; text-transform:uppercase;
+      text-shadow:
+        -2px -2px 0 var(--shadow-dark),
+        2px 2px 0 var(--shadow-dark),
+        4px 4px 12px rgba(0,0,0,0.35),
+        0 0 18px rgba(11,120,214,0.06);
+    }
+    .graf-title::before{
+      content:attr(data-text);
+      position:absolute; left:-8px; top:-6px; z-index:-2; font-family:inherit; font-size:1.02em;
+      color:transparent; -webkit-background-clip:text; background-clip:text;
+      background-image:linear-gradient(90deg,var(--accent),var(--accent2));
+      filter:blur(6px) saturate(1.05) contrast(.95);
+      transform:rotate(-6deg) translateY(2px); opacity:.92; mix-blend-mode:screen;
+    }
+    .graf-title::after{
+      content:''; position:absolute; right:-6px; bottom:-8px; z-index:-1; width:120px; height:70px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 70'><g fill='%232ec7ff' opacity='0.14'><ellipse cx='20' cy='10' rx='18' ry='8'/><ellipse cx='60' cy='6' rx='28' ry='7'/><ellipse cx='96' cy='18' rx='18' ry='9'/></g></svg>");
+      background-size:contain; background-repeat:no-repeat; opacity:.85; filter:blur(2px);
+      transform:translateX(8px) rotate(-8deg); pointer-events:none;
+    }
+
+    .graf-tag{ font-family:"Permanent Marker",cursive; font-size:1.05rem; color:var(--accent); text-shadow:0 2px 0 rgba(0,0,0,0.6); transform:rotate(-4deg); display:inline-block; padding:.2rem .5rem; border-radius:6px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06)); border: 1px solid rgba(255,255,255,0.03); }
+
+    .graf-section{ font-family:"Chela One","Righteous","Permanent Marker",cursive; font-size:1.35rem; color:#fff; padding-right:.5rem; text-transform:uppercase; letter-spacing:.02em; text-shadow: -1px -1px 0 var(--shadow-dark), 1px 1px 0 var(--shadow-dark); }
+    .graf-section .drip-small{ display:inline-block; width:7px; height:18px; background:var(--dripColor); border-radius:3px; margin-left:8px; vertical-align:bottom; animation:dripSmall 2000ms infinite ease-in-out; }
+    @keyframes dripSmall{0%{transform:translateY(0)}50%{transform:translateY(5px)}100%{transform:translateY(0)}}
+
+    /* textures & cards */
+    .graff-bg{ position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:overlay; }
+    .card-graf{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); padding:1.25rem; border-radius:12px; backdrop-filter:blur(6px); box-shadow:0 10px 30px rgba(0,0,0,.6); position:relative; overflow:hidden; }
+    .card-graf .spray-layer{ position:absolute; inset:0; pointer-events:none; background-image: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.06), transparent 6%), radial-gradient(circle at 80% 60%, rgba(46,167,255,0.04), transparent 8%); mix-blend-mode:screen; opacity:.6; }
+
+    header{ position:fixed; top:0; left:0; right:0; z-index:60; backdrop-filter: blur(6px); height:var(--header-height); display:flex; align-items:center; }
+    header .nav-inner{ max-width:1200px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; }
+    .nav-links{ display:flex; gap:10px; align-items:center; }
+    .nav-links a{ font-family:"Permanent Marker",cursive; background:rgba(0,0,0,0.35); padding:.35rem .65rem; border-radius:8px; border:1px solid rgba(255,255,255,0.03); cursor:pointer; }
+
+    /* hero */
+    .hero{ position:relative; min-height:78vh; display:flex; align-items:center; padding-top:var(--header-height); }
+    .hero video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(.9) saturate(1.02) brightness(.8); z-index:0; }
+    .hero-inner{ position:relative; z-index:5; max-width:1200px; margin:0 auto; padding:3.25rem 1rem; display:grid; grid-template-columns:1fr 340px; gap:2rem; align-items:center; }
+    @media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; padding:2rem } .graf-title{ font-size:2.2rem } }
+
+    /* buttons */
+    .btn-spray{ display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1rem; border-radius:10px; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#06101a; border:none; cursor:pointer; box-shadow:0 12px 30px var(--accent-weak); }
+    .btn-outline{ padding:.6rem 1rem; border-radius:10px; border:1px dashed rgba(255,255,255,0.06); background:transparent; color:#e8eef3; }
+
+    /* gallery thumbs */
+    .thumb{ border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); display:block; position:relative; }
+    .thumb img{ width:100%; height:140px; object-fit:cover; display:block; transition:transform .45s cubic-bezier(.2,.9,.3,1); }
+    .thumb:hover img{ transform:scale(1.06) rotate(-1.5deg); }
+    .thumb .smear{ position:absolute; left:-8px; bottom:-6px; width:75%; height:46%; background:linear-gradient(90deg,var(--accent),transparent); filter:blur(8px); opacity:.5; transform:rotate(-12deg); pointer-events:none; }
+
+    /* slide-in */
+    .slide-section{ opacity:0; transform:translateY(18px); transition:opacity var(--anim-dur) var(--anim-ease), transform var(--anim-dur) var(--anim-ease); will-change:opacity,transform }
+    .slide-section.in-view{ opacity:1; transform:none }
+    .reveal-child{ opacity:0; transform:translateY(12px); transition:opacity var(--anim-dur) var(--anim-ease), transform var(--anim-dur) var(--anim-ease); transition-delay: var(--child-delay,0ms) }
+    .slide-section.in-view .reveal-child{ opacity:1; transform:none }
+
+    footer{ padding:2.5rem 1rem; color:rgba(255,255,255,.7) }
+    a:focus, button:focus, input:focus { outline:3px solid rgba(46,157,255,0.12); outline-offset:3px; }
+
+    /* join-us glows */
+    .ju-card{ position:relative; border-radius:14px; overflow:hidden; height:320px; display:flex; align-items:flex-end; justify-content:center; box-shadow:0 6px 30px rgba(0,0,0,.6); transition:transform .36s cubic-bezier(.2,.9,.3,1),box-shadow .36s; cursor:pointer; background-size:cover; background-position:center; border:1px solid rgba(255,255,255,0.03); }
+    .ju-card .edge{ position:absolute; inset:8px; border-radius:10px; z-index:3; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent) }
+    .ju-card .logo{ position:absolute; top:22px; left:22px; z-index:10; display:flex; align-items:center; gap:10px; font-weight:800; color:#fff; text-shadow:0 6px 22px rgba(0,0,0,.6) }
+    .ju-card .caption{ position:relative; z-index:6; padding:18px; background:linear-gradient(180deg,transparent, rgba(0,0,0,0.55)); width:100%; text-align:left }
+    .ju-card .caption h4{ margin:0; color:#fff; font-weight:900; letter-spacing:.03em }
+    .ju-card .caption p{ margin:6px 0 0 0; color:rgba(255,255,255,.8); font-size:.9rem }
+
+    .card-fb::after{ background:linear-gradient(90deg, rgba(11,120,214,0.24), rgba(11,120,214,0.08)); box-shadow:0 10px 40px rgba(11,120,214,0.06); }
+    .card-yt::after{ background:linear-gradient(90deg, rgba(46,199,255,0.24), rgba(46,199,255,0.08)); box-shadow:0 10px 40px rgba(46,199,255,0.06); }
+    .card-dis::after{ background:linear-gradient(90deg, rgba(80,150,255,0.24), rgba(80,150,255,0.08)); box-shadow:0 10px 40px rgba(80,150,255,0.06); }
+
+    /* remove lateral dots caso ainda existam */
+    .dots{ display:none !important; }
+
+    /* responsividade cards join-us */
+    @media (max-width:980px){
+      .ju-card{ height:280px }
+    }
+    @media (max-width:660px){
+      .ju-card{ height:220px }
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- background splat (azul) -->
+  <div class="graff-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1">
+          <stop offset="0" stop-color="#0b78d6" stop-opacity=".14"/>
+          <stop offset="1" stop-color="#2ec7ff" stop-opacity=".09"/>
+        </linearGradient>
+      </defs>
+      <path d="M120 90c60-30 210-60 320 10 110 70 200 30 310 90 90 50 200 30 280 110 80 80 40 210-40 260-80 50-210 10-320-40-110-50-180-30-290-80S140 300 120 90z" fill="url(#g1)"/>
+      <path d="M980 640c-60 20-200 70-300 50-100-20-170-40-260-80-90-40-170-100-250-160" fill="rgba(255,255,255,0.02)"/>
+    </svg>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" style="display:flex;align-items:center;gap:12px">
+        <div style="width:58px;height:58px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#06101a;font-family:'Bangers'">NE</div>
+        <div>
+          <div class="graf-tag">NOVA ERA</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,0.75);margin-top:4px">CityRP — Grafite</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação">
+        <a href="#whitelist" class="graf-tag">Whitelist</a>
+        <a href="#vip" class="graf-tag">VIP</a>
+        <a href="#galeria" class="graf-tag">Galeria</a>
+        <a href="#contato-final" class="graf-tag">Entrar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero slide-section relative" data-anim="from-bottom" aria-label="Hero grafite">
+    <video id="bgVideo" autoplay muted loop playsinline preload="auto" poster="https://source.unsplash.com/1600x900/?graffiti,blue,neon" class="z-0">
+      <source src="/mnt/data/Screen recording 2025-09-25 21.47.51.webm" type="video/webm">
+      Seu navegador não suporta vídeo.
+    </video>
+
+    <!-- imagem à direita (substitua pelo seu arquivo real) -->
+    <div class="hero-right-image absolute top-1/4 right-0 w-2/5 h-3/4 overflow-hidden z-10" aria-hidden="true">
+      <img src="imagem/png-transparent-grand-theft-auto-v-grand-theft-auto-san-andreas-grand-theft-auto-iv-gta-5-online-gunrunning-grand-theft-auto-vice-city-grand-theft-auto-5-game-playstation-4-video-game-removebg-preview.png" alt="Personagem" class="zoom-image w-full h-full object-cover" />
+    </div>
+
+    <div class="hero-inner relative z-20">
+      <div>
+        <div class="reveal-child text-sm text-white opacity-90">Servidor Online — IP: <strong class="text-white">play.novaera.rp</strong></div>
+        <h1 class="graf-title reveal-child text-4xl font-bold text-white" data-text="NOVA ERA">NOVA ERA</h1>
+
+        <div class="reveal-child mt-2">
+          <span style="background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'Permanent Marker';font-size:1.125rem;display:inline-block">— ROLEPLAY DE RUA</span>
+        </div>
+
+        <p class="reveal-child max-w-prose mt-4 text-opacity-85 text-white">
+          Whitelist, VIPs, economia realista e eventos noturnos — tudo com pegada urbana e letras estilo rua. Roleplay intenso e comunidade ativa.
+        </p>
+
+        <div class="reveal-child mt-4">
+          <a class="btn-spray inline-block py-2 px-6 text-white font-bold rounded-lg" href="#whitelist" id="openWhite">Aplicar Whitelist</a>
+          <a class="btn-outline inline-block py-2 px-6 border-2 border-white text-white rounded-lg ml-6" href="#galeria">Ver Galeria</a>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;gap:.8rem;align-items:center" class="reveal-child">
+          <div style="font-size:.9rem;color:rgba(255,255,255,.9)">Discord: <strong style="color:#fff">discord.gg/novaera</strong></div>
+          <div style="background:rgba(0,0,0,.5);padding:.2rem .5rem;border-radius:6px;font-family:'Permanent Marker'">OPEN</div>
+        </div>
+      </div>
+
+      <aside class="card-graf reveal-child" style="min-width:260px; align-self:center; margin-left:1.5rem;">
+        <div class="spray-layer"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.85)">Status</div>
+            <div style="font-size:1.6rem;font-weight:800;margin-top:.2rem">Online</div>
+            <div style="color:rgba(255,255,255,.75);font-size:.9rem">Jogadores: <strong id="onlineCount">0</strong>/500</div>
+          </div>
+          <div style="text-align:right">
+            <div style="color:rgba(255,255,255,.75);font-size:.75rem">Ping</div>
+            <div style="font-weight:800">42ms</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem">
+          <button id="quickConnect" class="btn-spray w-full">Conectar</button>
+          <a id="openWhite2" class="btn-outline w-full" style="margin-top:.6rem; display:inline-block" href="#whitelist">Abrir instruções</a>
+        </div>
+
+        <div style="margin-top:.8rem;color:rgba(255,255,255,.7);font-size:.8rem">Último evento: Corrida Noturna — 2h atrás</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-4 py-10 grid gap-12">
+    <!-- WHITELIST -->
+    <section id="whitelist" class="slide-section" data-anim="from-left" style="padding-top:12px;">
+      <div class="card-graf" style="display:grid;grid-template-columns:1fr 320px;gap:18px">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="graf-section">Whitelist <span class="drip-small"></span></div>
+          </div>
+          <p class="reveal-child" style="margin-top:.6rem;color:rgba(255,255,255,.85)">
+            Preencha com histórico do personagem, links de referências, motivações e uma cena inicial de roleplay. Revisão em 48–72h.
+          </p>
+          <ol class="reveal-child" style="margin-top:.8rem;color:rgba(255,255,255,.78);padding-left:1.1rem">
+            <li>Nome no jogo e Discord</li>
+            <li>Histórico e ligações</li>
+            <li>Primeira cena (exemplo escrito)</li>
+          </ol>
+          <p class="reveal-child" style="margin-top:.8rem;color:rgba(255,255,255,.78)">
+            Para se inscrever, abra o formulário externo (Google Forms / outro) clicando no botão à direita.
+          </p>
+        </div>
+
+        <aside style="align-self:start">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <a class="btn-spray" href="https://docs.google.com/forms/d/e/1FAIpQLSddB_G5GdES1a63Td5uCRabFU_sIn2Mfn9dWcdLntAtK9XV9Q/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Abrir formulário</a>
+            <div style="color:rgba(255,255,255,.75);font-size:.9rem">Revisão: 48–72h</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIP -->
+    <section id="vip" class="slide-section" data-anim="from-right" style="display:block">
+      <div class="card-graf">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="graf-section">VIP <span class="drip-small"></span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px">
+          <div class="card-graf reveal-child">
+            <h4 style="font-weight:900">Bronze</h4>
+            <div style="font-size:1.25rem;font-weight:900;margin-top:.4rem">R$9,90</div>
+            <ul style="color:rgba(255,255,255,.78);margin-top:.6rem"><li>Spawn custom</li><li>Bônus economia</li></ul>
+            <button class="btn-spray" style="margin-top:.8rem">Comprar</button>
+          </div>
+
+          <div class="card-graf reveal-child" style="border:2px solid rgba(255,255,255,0.06)">
+            <h4 style="font-weight:900">Gold</h4>
+            <div style="font-size:1.6rem;font-weight:900;margin-top:.4rem">R$24,90</div>
+            <ul style="color:rgba(255,255,255,.78);margin-top:.6rem"><li>VIP tag</li><li>Itens exclusivos</li></ul>
+            <button class="btn-spray" style="margin-top:.8rem">Comprar</button>
+          </div>
+
+          <div class="card-graf reveal-child">
+            <h4 style="font-weight:900">Platinum</h4>
+            <div style="font-size:1.25rem;font-weight:900;margin-top:.4rem">R$49,90</div>
+            <ul style="color:rgba(255,255,255,.78);margin-top:.6rem"><li>Veículo exclusivo</li><li>Kit inicial</li></ul>
+            <button class="btn-spray" style="margin-top:.8rem">Comprar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" class="slide-section" data-anim="from-bottom">
+      <div class="card-graf">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="graf-section">Galeria <span class="drip-small"></span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px">
+          <button class="thumb" data-full="https://source.unsplash.com/2000x1200/?graffiti,street"><img src="https://source.unsplash.com/800x500/?graffiti,street" alt="graffiti"><span class="smear"></span></button>
+          <button class="thumb" data-full="https://source.unsplash.com/2000x1200/?drift,car"><img src="https://source.unsplash.com/800x500/?drift,car" alt="drift"><span class="smear"></span></button>
+          <button class="thumb" data-full="https://source.unsplash.com/2000x1200/?neon,city"><img src="https://source.unsplash.com/800x500/?neon,city" alt="neon"><span class="smear"></span></button>
+          <button class="thumb" data-full="https://source.unsplash.com/2000x1200/?nightlife,street"><img src="https://source.unsplash.com/800x500/?nightlife,street" alt="nightlife"><span class="smear"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PATCHNOTES -->
+    <section id="patchnotes" class="slide-section" data-anim="from-left">
+      <div class="card-graf">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="graf-section">Patchnotes <span class="drip-small"></span></div>
+        </div>
+
+        <div style="margin-top:12px" class="reveal-child">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="color:rgba(255,255,255,.78)">v1.0.3 — 2025-09-15</div><div style="color:rgba(255,255,255,.7);margin-top:.5rem">Melhorias no clima, correções e novas rotas NPC.</div></div>
+            <div style="font-size:1.4rem;font-weight:900;opacity:.9">1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO FINAL -->
+    <section id="contato-final" class="slide-section" data-anim="from-bottom">
+      <div class="card-graf" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:2rem">
+        <h2 class="graf-title" data-text="Conecte-se">Conecte-se</h2>
+        <p style="color:rgba(255,255,255,.78)" class="reveal-child">Junte-se ao Discord para suporte, whitelist e eventos ao vivo.</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px">
+          <a class="btn-spray" href="https://discord.gg/seu-link-aqui" target="_blank" rel="noopener noreferrer">Discord — Entrar</a>
+          <a class="btn-outline" href="https://instagram.com/seuperfil" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn-outline" href="https://play.novaera.rp" target="_blank" rel="noopener noreferrer">Site / IP</a>
+          <a class="btn-outline" href="https://t.me/seugrupo" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+
+        <div style="margin-top:10px;font-size:.9rem;color:rgba(255,255,255,.75)">
+          <strong>Suporte</strong> — <a href="mailto:suporte@novaera.example" style="text-decoration:underline;color:inherit">suporte@novaera.example</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JOIN US (com os cards exatamente no formato que você mostrou) -->
+  <section id="join-us" aria-label="Join us" style="padding:64px 16px;position:relative;">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;display:flex;gap:28px;align-items:flex-start;">
+
+      <div class="head" style="flex:0 0 220px;color:#eaf6ff;">
+        <h3 style="font-family:Inter,system-ui;font-weight:900;letter-spacing:.06em;margin:0 0 12px 0;font-size:28px">JOIN US</h3>
+        <div class="underline" aria-hidden="true" style="width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div>
+      </div>
+
+      <div class="cards" role="list" style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:center">
+        <!-- FACEBOOK card -->
+        <a class="ju-card card-fb" href="https://facebook.com" target="_blank" rel="noopener" role="listitem"
+           style="background-image:url('imagem/facebook.png');" aria-label="Facebook — Horizonte Roleplay">
+          <span class="edge"></span>
+          <div class="logo" aria-hidden="true">
+            <!-- simple FB mark -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="rgba(0,0,0,0.14)"/><path d="M15.2 8.5h-1.4c-.2 0-.5.2-.5.5v1.1h1.9l-.2 1.8h-1.7V18h-2.1v-5.1H9.8v-1.8h1.6V9.4c0-1.6 1-2.6 2.5-2.6.7 0 1.3.05 1.6.07v1.6z" fill="#fff"/></svg>
+            <span style="font-size:14px;opacity:.95">facebook</span>
+          </div>
+          <div class="caption">
+            <h4>Nova era no Facebook</h4>
+            <p>Novidades, eventos & community posts — siga a página.</p>
+          </div>
+        </a>
+
+        <!-- YOUTUBE card -->
+        <a class="ju-card card-yt" href="https://youtube.com" target="_blank" rel="noopener" role="listitem"
+           style="background-image:url('imagem/youtube.png');" aria-label="YouTube — Horizonte Roleplay">
+          <span class="edge"></span>
+          <div class="logo" aria-hidden="true">
+            <!-- play icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="rgba(0,0,0,0.14)"/><path d="M9.5 7.5l7 4.5-7 4.5v-9z" fill="#fff"/></svg>
+            <span style="font-size:14px;opacity:.95">YouTube</span>
+          </div>
+          <div class="caption">
+            <h4>Canal no YouTube</h4>
+            <p>Clipes, eventos e transmissões ao vivo — inscreva-se.</p>
+          </div>
+        </a>
+
+        <!-- DISCORD card -->
+        <a class="ju-card card-dis" href="https://discord.gg/seu-link-aqui" target="_blank" rel="noopener" role="listitem"
+           style="background-image:url('imagem/discord.png');" aria-label="Discord — Horizonte Roleplay">
+          <span class="edge"></span>
+          <div class="logo" aria-hidden="true">
+            <!-- discord-ish -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="rgba(0,0,0,0.14)"/><path d="M7 10.5c.9 0 1.6-.8 1.6-1.8S7.9 7 7 7 5.4 7.8 5.4 8.7 6.1 10.5 7 10.5zM17 10.5c.9 0 1.6-.8 1.6-1.8S17.9 7 17 7s-1.6.8-1.6 1.7S16.1 10.5 17 10.5z" fill="#fff" opacity="0.95"/></svg>
+            <span style="font-size:14px;opacity:.95">Discord</span>
+          </div>
+          <div class="caption">
+            <h4>Entre no Discord</h4>
+            <p>Suporte, whitelist e comunidade ativa — entre agora.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 16px">
+      <div>© <span id="year"></span> NOVA ERA — CityRP</div>
+      <div style="display:flex;gap:12px"><div style="opacity:.85">IG</div><div style="opacity:.85">DC</div></div>
+    </div>
+  </footer>
+
+  <!-- WHITELIST MODAL -->
+  <div id="whitelistModal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="back" tabindex="-1" style="position:fixed;inset:0;background:rgba(0,0,0,.85)"></div>
+    <div class="card-graf" style="position:relative;z-index:60;max-width:900px;margin:6rem auto;padding:1.1rem">
+      <button id="closeWhite" style="position:absolute;right:12px;top:12px">✕</button>
+      <h3 style="font-weight:900">Whitelist — Instruções</h3>
+      <p style="margin-top:.6rem;color:rgba(255,255,255,.85)">
+        O processo de whitelist é feito via formulário externo. Clique no botão abaixo para abrir o formulário em uma nova aba.
+      </p>
+
+      <div style="margin-top:.8rem">
+        <a class="btn-spray" href="https://forms.gle/seulink" target="_blank" rel="noopener noreferrer">Abrir formulário</a>
+        <button id="closeWhite2" class="btn-outline" style="margin-left:.6rem">Fechar</button>
+      </div>
+
+      <div style="margin-top:1rem;color:rgba(255,255,255,.78)">
+        Modelo (copiar/colar no Discord):
+        <pre style="background:rgba(0,0,0,0.45);padding:.6rem;border-radius:8px;margin-top:.5rem;color:#fff">
+Nome no jogo:
+Discord:
+Resumo do personagem:
+Vínculos:
+Primeira cena (6-10 linhas):
+        </pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="modal hidden" aria-hidden="true">
+    <div class="back" style="position:fixed;inset:0;background:rgba(0,0,0,.88)"></div>
+    <div style="position:relative;z-index:60;max-width:1000px;margin:6rem auto;padding:1rem;text-align:center">
+      <button id="closeLight" style="position:absolute;right:16px;top:16px">✕</button>
+      <img id="lightImg" src="" alt="imagem" class="zoom-image" style="max-height:80vh;border-radius:10px; display:inline-block;"/>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    const $ = (s,ctx=document)=>ctx.querySelector(s);
+    const $$ = (s,ctx=document)=>Array.from((ctx||document).querySelectorAll(s));
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // slide-in & stagger
+    (function(){
+      const secs = Array.from(document.querySelectorAll('section'));
+      if(!secs.length) return;
+      const dirs = ['from-left','from-right','from-bottom'];
+      secs.forEach((s,i)=>{
+        if(!s.classList.contains('slide-section')) s.classList.add('slide-section');
+        if(!s.hasAttribute('data-anim')) s.setAttribute('data-anim', dirs[i % dirs.length]);
+
+        if(!s.querySelector('.reveal-child')){
+          const selectors = 'h1,h2,h3,p,div,ul,ol,button,a,img';
+          const kids = Array.from(s.querySelectorAll(selectors));
+          let count = 0;
+          for(const k of kids){
+            if(k.closest('section')!==s) continue;
+            if(k.offsetParent === null) continue;
+            if(k.tagName !== 'IMG' && (!k.textContent || k.textContent.trim().length===0)) continue;
+            k.classList.add('reveal-child');
+            count++;
+            if(count>=6) break;
+          }
+        }
+      });
+
+      document.querySelectorAll('.slide-section').forEach(sec=>{
+        const children = Array.from(sec.querySelectorAll('.reveal-child'));
+        children.forEach((ch, i) => ch.style.setProperty('--child-delay', (i*80)+'ms'));
+      });
+
+      if(window.__slideInObserver && typeof window.__slideInObserver.observe === 'function'){
+        document.querySelectorAll('.slide-section').forEach(s => window.__slideInObserver.observe(s));
+        return;
+      }
+      const sections = Array.from(document.querySelectorAll('.slide-section'));
+      const obs = new IntersectionObserver((entries, observer)=>{
+        entries.forEach(entry=>{
+          const el = entry.target;
+          if(entry.isIntersecting){
+            const idx = sections.indexOf(el);
+            el.style.transitionDelay = (idx>=0?idx*60:0)+'ms';
+            el.classList.add('in-view','visible');
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.14 });
+      sections.forEach(s=>obs.observe(s));
+      window.__slideInObserver = obs;
+      sections.forEach(s=>{ const r=s.getBoundingClientRect(); if(r.top < window.innerHeight * .85) s.classList.add('in-view','visible'); });
+    })();
+
+    // online counter demo
+    const online = $('#onlineCount');
+    setInterval(()=>{ if(online) online.textContent = Math.floor(20 + Math.random()*480); }, 3000);
+
+    // modal whitelist
+    const wlModal = $('#whitelistModal');
+    const openBtns = [$('#openWhite'), $('#openWhite2')].filter(Boolean);
+    openBtns.forEach(b=>{
+      b.addEventListener('click', (ev)=>{ ev.preventDefault(); wlModal.classList.remove('hidden'); wlModal.setAttribute('aria-hidden','false'); const focusable = wlModal.querySelector('a,button'); if(focusable) focusable.focus(); });
+    });
+    $('#closeWhite')?.addEventListener('click', ()=>{ wlModal.classList.add('hidden'); wlModal.setAttribute('aria-hidden','true'); });
+    $('#closeWhite2')?.addEventListener('click', ()=>{ wlModal.classList.add('hidden'); wlModal.setAttribute('aria-hidden','true'); });
+
+    // lightbox
+    const thumbs = $$('.thumb');
+    const lightbox = $('#lightbox');
+    const lightImg = $('#lightImg');
+    thumbs.forEach(t=> t.addEventListener('click', (e)=>{ e.preventDefault(); lightImg.src = t.dataset.full; lightbox.classList.remove('hidden'); lightbox.setAttribute('aria-hidden','false'); }));
+    $('#closeLight')?.addEventListener('click', ()=> { lightbox.classList.add('hidden'); lightbox.setAttribute('aria-hidden','true'); });
+
+    // mobile toggle if present
+    $('#mobileToggle')?.addEventListener('click', ()=>{
+      const dd = document.createElement('div');
+      dd.style.cssText = 'position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);padding:2rem;display:flex;flex-direction:column;gap:16px';
+      dd.innerHTML = `<button style="align-self:flex-end;font-size:22px;color:white">✕</button>
+        <a href="#whitelist" style="color:white;font-size:20px">Whitelist</a>
+        <a href="#vip" style="color:white;font-size:20px">VIP</a>
+        <a href="#galeria" style="color:white;font-size:20px">Galeria</a>
+        <a href="#loja" style="color:white;font-size:20px">Loja</a>`;
+      document.body.appendChild(dd);
+      dd.querySelector('button').addEventListener('click', ()=> dd.remove());
+    });
+
+    // video play/pause when out of view
+    const vid = $('#bgVideo');
+    if(vid){
+      const vIO = new IntersectionObserver(entries=>{ entries.forEach(en=> en.isIntersecting ? vid.play().catch(()=>{}) : vid.pause()); }, {threshold:.3});
+      vIO.observe(vid);
+    }
+
+    // decorative splatters
+    function addSplatter(container, count=6){
+      if(!container) return;
+      for(let i=0;i<count;i++){
+        const s = document.createElement('div');
+        s.className = 'splat';
+        const w = 120 + Math.floor(Math.random()*260);
+        s.style.width = w+'px';
+        s.style.height = (w*0.6)+'px';
+        s.style.left = (Math.random()*80)+'%';
+        s.style.top = (Math.random()*70)+'%';
+        s.style.opacity = 0.2 + Math.random()*0.6;
+        s.style.transform = `rotate(${Math.random()*80-40}deg)`;
+        s.style.backgroundImage = `radial-gradient(circle at 20% 30%, rgba(11,120,214,0.95), rgba(11,120,214,0.5) 30%, transparent 55%), radial-gradient(circle at 80% 70%, rgba(46,199,255,0.9), transparent 40%)`;
+        s.style.borderRadius = '50%';
+        s.style.position = 'absolute';
+        container.appendChild(s);
+      }
+    }
+    addSplatter(document.body, 10);
+
+    // Esc to close modals
+    document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ wlModal.classList.add('hidden'); wlModal.setAttribute('aria-hidden','true'); lightbox.classList.add('hidden'); lightbox.setAttribute('aria-hidden','true'); } });
+
+    // demo connect
+    $('#quickConnect')?.addEventListener('click', ()=> alert('Conectar... (demo)'));
+
+    /* Smooth scroll with header offset for internal anchors */
+    function scrollToWithOffset(el) {
+      const headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
+      const rect = el.getBoundingClientRect();
+      const offsetTop = rect.top + window.scrollY - headerHeight - 12;
+      window.scrollTo({ top: Math.max(0, offsetTop), behavior: 'smooth' });
+    }
+
+    // intercept all internal anchor clicks (href starts with '#')
+    document.addEventListener('click', function(e){
+      const a = e.target.closest('a[href^="#"]');
+      if(!a) return;
+      const href = a.getAttribute('href');
+      if(!href || href === '#') return;
+      const id = href.slice(1);
+      const target = document.getElementById(id);
+      if(target){
+        e.preventDefault();
+        scrollToWithOffset(target);
+        history.pushState(null, '', '#'+id);
+      }
+    });
+  </script>
+
+  <script>
+    // fallback zoom animation for the hero-right-image
+    function animateImageZoom() {
+      const image = document.querySelector('.hero-right-image .zoom-image');
+      if(!image) return;
+      let scaleValue = 1;
+      setInterval(() => {
+        scaleValue = (scaleValue === 1.08) ? 1 : 1.08;
+        image.style.transform = `scale(${scaleValue})`;
+      }, 2700);
+    }
+    document.addEventListener('DOMContentLoaded', animateImageZoom);
+  </script>
+</body>
+</html>
